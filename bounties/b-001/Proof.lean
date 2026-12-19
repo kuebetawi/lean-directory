@@ -108,7 +108,7 @@ theorem TokenSwap.step_lp_share_value_nondecreasing (config : Config) (pool pool
         exact b001DepositKey hmA hmB
   | withdraw w w' amount minimumA minimumB h =>
       simp only [Pool.effectiveA, Pool.effectiveB] at *
-      unfold withdrawLiquidity burnAndWithdraw at h
+      unfold withdrawLiquidity at h
       ok_facts h
       try subst pool'
       have hltA := withdrawShare_lt amount (pool.vaultA - pool.owedA) pool.lpSupply
