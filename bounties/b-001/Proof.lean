@@ -142,7 +142,7 @@ theorem TokenSwap.step_lp_share_value_nondecreasing (config : Config) (pool pool
       all_goals
         apply Nat.mul_le_mul_right
         first | assumption | omega
-  | claimAdminFees w w' h =>
+  | claim w w' h =>
       unfold claimAdminFees at h
       ok_facts h
       all_goals try subst pool'
