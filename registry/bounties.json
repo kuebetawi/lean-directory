@@ -12,7 +12,7 @@
       "statement": "import TokenSwap\n\ntheorem TokenSwap.step_lp_share_value_nondecreasing (config : Config) (pool pool' : Pool)\n    (hp : pool.Inv) (hs : Step config pool pool') :\n    pool.effectiveA * pool.effectiveB * (pool'.lpSupply + MINIMUM_LIQUIDITY) ^ 2 ≤\n      pool'.effectiveA * pool'.effectiveB * (pool.lpSupply + MINIMUM_LIQUIDITY) ^ 2 := by\n  sorry",
       "why": "The existing round-trip theorem bounds one wallet's immediate deposit and withdrawal. This asks whether every successful deposit, withdrawal, swap or fee claim in the Lean model keeps effectiveA × effectiveB / (lpSupply + MINIMUM_LIQUIDITY)² from decreasing.",
       "reward_sol": 1.5,
-      "status": "upcoming",
+      "status": "open",
       "opened": "2026-12-10",
       "reopened": null,
       "claimed_by": null,
