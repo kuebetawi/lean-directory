@@ -51,14 +51,14 @@ theorem TokenSwap.step_lp_share_value_nondecreasing (config : Config) (pool pool
             (amountA * (pool.vaultB - pool.owedB) / (pool.vaultA - pool.owedA) *
               (pool.lpSupply + MINIMUM_LIQUIDITY) / (pool.vaultB - pool.owedB)) *
             (pool.vaultA - pool.owedA) ≤ amountA * (pool.lpSupply + MINIMUM_LIQUIDITY) :=
-          le_trans (Nat.mul_le_mul (Nat.min_le_left _ _) le_rfl) (Nat.div_mul_le_self _ _)
+          Nat.le_trans (Nat.mul_le_mul (Nat.min_le_left _ _) (Nat.le_refl _)) (Nat.div_mul_le_self _ _)
         have hmB : min (amountA * (pool.lpSupply + MINIMUM_LIQUIDITY) / (pool.vaultA - pool.owedA))
             (amountA * (pool.vaultB - pool.owedB) / (pool.vaultA - pool.owedA) *
               (pool.lpSupply + MINIMUM_LIQUIDITY) / (pool.vaultB - pool.owedB)) *
             (pool.vaultB - pool.owedB) ≤
             amountA * (pool.vaultB - pool.owedB) / (pool.vaultA - pool.owedA) *
               (pool.lpSupply + MINIMUM_LIQUIDITY) :=
-          le_trans (Nat.mul_le_mul (Nat.min_le_right _ _) le_rfl) (Nat.div_mul_le_self _ _)
+          Nat.le_trans (Nat.mul_le_mul (Nat.min_le_right _ _) (Nat.le_refl _)) (Nat.div_mul_le_self _ _)
         generalize amountA * (pool.vaultB - pool.owedB) / (pool.vaultA - pool.owedA) = bRequired at *
         have hvA : pool.vaultA + amountA - pool.owedA = (pool.vaultA - pool.owedA) + amountA := by
           have hle := hp.owedA_le
@@ -83,12 +83,12 @@ theorem TokenSwap.step_lp_share_value_nondecreasing (config : Config) (pool pool
             (pool.vaultA - pool.owedA) ≤
             amountB * (pool.vaultA - pool.owedA) / (pool.vaultB - pool.owedB) *
               (pool.lpSupply + MINIMUM_LIQUIDITY) :=
-          le_trans (Nat.mul_le_mul (Nat.min_le_left _ _) le_rfl) (Nat.div_mul_le_self _ _)
+          Nat.le_trans (Nat.mul_le_mul (Nat.min_le_left _ _) (Nat.le_refl _)) (Nat.div_mul_le_self _ _)
         have hmB : min (amountB * (pool.vaultA - pool.owedA) / (pool.vaultB - pool.owedB) *
               (pool.lpSupply + MINIMUM_LIQUIDITY) / (pool.vaultA - pool.owedA))
             (amountB * (pool.lpSupply + MINIMUM_LIQUIDITY) / (pool.vaultB - pool.owedB)) *
             (pool.vaultB - pool.owedB) ≤ amountB * (pool.lpSupply + MINIMUM_LIQUIDITY) :=
-          le_trans (Nat.mul_le_mul (Nat.min_le_right _ _) le_rfl) (Nat.div_mul_le_self _ _)
+          Nat.le_trans (Nat.mul_le_mul (Nat.min_le_right _ _) (Nat.le_refl _)) (Nat.div_mul_le_self _ _)
         generalize amountB * (pool.vaultA - pool.owedA) / (pool.vaultB - pool.owedB) = aRequired at *
         have hvA : pool.vaultA + aRequired - pool.owedA = (pool.vaultA - pool.owedA) + aRequired := by
           have hle := hp.owedA_le
