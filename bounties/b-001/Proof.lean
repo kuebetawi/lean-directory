@@ -15,9 +15,10 @@ private theorem b001DepositKey {A B T a b m : Nat}
       _ = T * (B + b) := by rw [Nat.mul_add, Nat.mul_comm T b]
   have h := Nat.mul_le_mul h1 h2
   calc A * B * (T + m) ^ 2 = ((T + m) * A) * ((T + m) * B) := by
-        rw [pow_two]; ac_rfl
+        simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]; ac_rfl
     _ ≤ (T * (A + a)) * (T * (B + b)) := h
-    _ = (A + a) * (B + b) * T ^ 2 := by rw [pow_two]; ac_rfl
+    _ = (A + a) * (B + b) * T ^ 2 := by
+        simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]; ac_rfl
 
 private theorem b001WithdrawKey {A B T a b m : Nat}
     (hA : a * T ≤ m * A) (hB : b * T ≤ m * B) :
@@ -30,9 +31,10 @@ private theorem b001WithdrawKey {A B T a b m : Nat}
     exact Nat.sub_le_sub_left hB (B * T)
   have h := Nat.mul_le_mul h1 h2
   calc A * B * (T - m) ^ 2 = (A * (T - m)) * (B * (T - m)) := by
-        rw [pow_two]; ac_rfl
+        simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]; ac_rfl
     _ ≤ ((A - a) * T) * ((B - b) * T) := h
-    _ = (A - a) * (B - b) * T ^ 2 := by rw [pow_two]; ac_rfl
+    _ = (A - a) * (B - b) * T ^ 2 := by
+        simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]; ac_rfl
 
 theorem TokenSwap.step_lp_share_value_nondecreasing (config : Config) (pool pool' : Pool)
     (hp : pool.Inv) (hs : Step config pool pool') :
